@@ -70,6 +70,9 @@ const Layout = ({ children }) => {
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         } lg:translate-x-0 overflow-hidden flex flex-col`}
       >
+        {/* Fade gradient at top */}
+        <div className="absolute top-0 left-0 right-0 h-8 bg-gradient-to-b from-white to-transparent pointer-events-none z-10"></div>
+        
         <nav className="flex-1 overflow-y-auto py-4 px-4 space-y-1 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
           {menuItems.map((item) => {
             const Icon = item.icon;
@@ -91,6 +94,9 @@ const Layout = ({ children }) => {
             );
           })}
         </nav>
+        
+        {/* Fade gradient at bottom */}
+        <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white to-transparent pointer-events-none z-10"></div>
       </aside>
 
       {/* Main Content */}
