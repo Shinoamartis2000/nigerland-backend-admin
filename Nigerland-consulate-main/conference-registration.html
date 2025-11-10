@@ -775,9 +775,78 @@ const confTitle = urlParams.get('title');
 const confPrice = urlParams.get('price');
 const confDate = urlParams.get('date');
 
+// Conference data with descriptions and details
+const conferenceData = {
+    'tax-2026': {
+        theme: 'Navigating Nigeria\'s Evolving Tax Landscape',
+        description: 'This comprehensive online conference is designed to provide tax professionals, businesses, and policymakers with an in-depth understanding of the new tax reforms and their implications for various sectors. The conference will compare the new tax laws with previous legislation, discuss strategies for effective implementation, ensure compliance, and help participants optimize tax opportunities in the evolving Nigerian tax environment.',
+        includes: [
+            'Access to all live conference sessions',
+            'Digital conference materials and resources',
+            'Interactive Q&A sessions with tax experts',
+            'Certificate of participation',
+            'Networking opportunities with professionals',
+            'Recording access for 30 days post-conference',
+            'Tax reform implementation toolkit'
+        ]
+    },
+    'security-2026': {
+        theme: 'Building a Safer Nigeria',
+        description: 'This critical conference addresses insurgency and security challenges facing Nigeria. Expert speakers will discuss security strategies, counter-terrorism approaches, community safety initiatives, and the role of technology in modern security management. Join security professionals, policymakers, and stakeholders in developing comprehensive solutions for national security.',
+        includes: [
+            'Access to all live conference sessions',
+            'Security strategy frameworks and materials',
+            'Interactive sessions with security experts',
+            'Certificate of participation',
+            'Networking with security professionals',
+            'Conference recordings for 30 days',
+            'Security best practices toolkit'
+        ]
+    },
+    'smart-gov-2026': {
+        theme: 'Digital Transformation in Governance',
+        description: 'Explore the future of government services through technology and innovation. This conference focuses on smart government initiatives, e-governance solutions, digital service delivery, and technology-driven policy implementation. Learn how governments worldwide are leveraging technology to improve citizen services and administrative efficiency.',
+        includes: [
+            'Access to all live conference sessions',
+            'Smart governance case studies and materials',
+            'Interactive Q&A with digital transformation experts',
+            'Certificate of participation',
+            'Networking opportunities with tech leaders',
+            'Conference recordings for 30 days',
+            'Digital governance implementation guide'
+        ]
+    },
+    'eco-climate-2026': {
+        theme: 'Sustainable Development for Nigeria',
+        description: 'Address environmental challenges and climate change impacts in Nigeria. This conference brings together environmental experts, policymakers, and sustainability advocates to discuss climate adaptation strategies, renewable energy solutions, environmental conservation, and sustainable development goals. Contribute to building a more sustainable future for Nigeria.',
+        includes: [
+            'Access to all live conference sessions',
+            'Climate action plans and environmental reports',
+            'Interactive sessions with environmental experts',
+            'Certificate of participation',
+            'Networking with sustainability leaders',
+            'Conference recordings for 30 days',
+            'Sustainability implementation toolkit'
+        ]
+    },
+    'business-dev-2026': {
+        theme: 'Accelerating Business Growth in Nigeria',
+        description: 'Empower your business with cutting-edge strategies and insights. This conference covers business development, entrepreneurship, market expansion, funding strategies, and growth acceleration. Network with successful entrepreneurs, investors, and business leaders while learning proven strategies for scaling your business in the Nigerian market.',
+        includes: [
+            'Access to all live conference sessions',
+            'Business development resources and templates',
+            'Interactive Q&A with business experts',
+            'Certificate of participation',
+            'Networking with entrepreneurs and investors',
+            'Conference recordings for 30 days',
+            'Business growth strategy toolkit'
+        ]
+    }
+};
+
 // Update page if conference parameters exist
 if (confId && confTitle) {
-    // Update header
+    // Update header title
     const headerH1 = document.querySelector('.header h1');
     if (headerH1) {
         headerH1.textContent = confTitle;
@@ -786,31 +855,64 @@ if (confId && confTitle) {
     // Update date
     const dateElement = document.querySelector('.header .date');
     if (dateElement && confDate) {
-        dateElement.innerHTML = '<i class="fas fa-calendar-alt"></i> ' + confDate;
+        dateElement.textContent = confDate;
     }
     
-    // Update hidden form field if exists
-    const trainingIdField = document.querySelector('input[name="training_id"]');
-    if (trainingIdField) {
-        trainingIdField.value = confId;
+    // Update theme if conference data exists
+    const themeElement = document.querySelector('.conference-theme');
+    if (themeElement && conferenceData[confId]) {
+        themeElement.textContent = conferenceData[confId].theme;
     }
     
-    // Update training title field
-    const trainingTitleField = document.querySelector('input[name="training_title"]');
-    if (trainingTitleField) {
-        trainingTitleField.value = confTitle;
+    // Update description
+    const descriptionElement = document.getElementById('conf-full-description');
+    if (descriptionElement && conferenceData[confId]) {
+        descriptionElement.innerHTML = '<p>' + conferenceData[confId].description + '</p>';
     }
     
-    // Update price field
-    const priceField = document.querySelector('input[name="training_price"]');
-    if (priceField && confPrice) {
-        priceField.value = confPrice;
+    // Update price display
+    if (confPrice) {
+        const priceDisplay = document.getElementById('conf-price-display');
+        if (priceDisplay) {
+            priceDisplay.textContent = '₦' + parseInt(confPrice).toLocaleString();
+        }
+        
+        // Update register button
+        const registerButtonText = document.getElementById('register-button-text');
+        if (registerButtonText) {
+            registerButtonText.textContent = 'Register Now - ₦' + parseInt(confPrice).toLocaleString();
+        }
+        
+        // Update register button link with payment details
+        const registerButton = document.getElementById('register-button');
+        if (registerButton) {
+            registerButton.href = 'payment.html?type=conference&conf=' + confId + 
+                                 '&title=' + encodeURIComponent(confTitle) + 
+                                 '&price=' + confPrice + 
+                                 '&date=' + encodeURIComponent(confDate);
+        }
     }
     
-    // Update displayed price if element exists
-    const priceDisplay = document.querySelector('.conference-theme');
-    if (priceDisplay && confPrice) {
-        priceDisplay.textContent = 'Registration Fee: ₦' + parseInt(confPrice).toLocaleString();
+    // Update what's included
+    const includesElement = document.getElementById('conf-includes');
+    if (includesElement && conferenceData[confId]) {
+        includesElement.innerHTML = conferenceData[confId].includes
+            .map(item => '<li>' + item + '</li>')
+            .join('');
+    }
+    
+    // Update countdown date based on conference date
+    if (confDate) {
+        // Parse the date string to create countdown
+        const dateMatch = confDate.match(/(\w+)\s+(\d+)/);
+        if (dateMatch) {
+            const month = dateMatch[1];
+            const day = dateMatch[2];
+            const year = confDate.includes('2026') ? '2026' : '2025';
+            
+            // Update countdown function with dynamic date
+            window.conferenceDate = new Date(month + ' ' + day + ', ' + year + ' 09:00:00').getTime();
+        }
     }
 }
 </script>
