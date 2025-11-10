@@ -101,3 +101,78 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: |
+  Fix 2026 conference registration page dynamic content issue, update ebook prices, 
+  ensure exact payment amounts across all pages, and enable simultaneous viewing of 
+  admin panel and main website on different ports.
+
+backend:
+  - task: "Payment amount handling"
+    implemented: true
+    working: true
+    file: "Nigerland-consulate-main/payment.html"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Updated payment.html to parse URL parameters (conf, title, price, date) and use dynamic amounts instead of hardcoded ₦25,000. Amount now correctly passed to registration data."
+
+frontend:
+  - task: "Conference registration dynamic content"
+    implemented: true
+    working: true
+    file: "Nigerland-consulate-main/conference-registration.html"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Fixed dynamic content issue where 2025 conference details were hardcoded. Added comprehensive JavaScript to update ALL page content based on URL parameters including description, pricing, countdown, and register button."
+  
+  - task: "Ebook price updates"
+    implemented: true
+    working: true
+    file: "Nigerland-consulate-main/ebook-purchase.html"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Updated ebook prices: 'Never Again' ₦2,800→₦4,500, 'Three Feet Tall' ₦2,000→₦2,500, 'The Generations' ₦2,500→₦1,500, 'The Good Nigerian' ₦2,200→₦1,500"
+  
+  - task: "Dual port configuration"
+    implemented: true
+    working: true
+    file: "/etc/supervisor/conf.d/php-website.conf"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Configured PHP website to run on port 8080 (changed from 3000) to allow simultaneous viewing with React admin panel on port 3000. Both services now running independently."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Conference registration dynamic content"
+    - "Ebook price updates"
+    - "Payment amount handling"
+    - "Dual port configuration"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+      message: "Completed all requested fixes: 1) Made conference registration page fully dynamic (no more hardcoded 2025 content), 2) Updated all ebook prices to correct values, 3) Implemented dynamic payment amounts from URL parameters, 4) Configured dual ports for simultaneous viewing (PHP on 8080, React on 3000). Ready for testing."
