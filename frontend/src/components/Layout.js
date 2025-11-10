@@ -66,11 +66,11 @@ const Layout = ({ children }) => {
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-16 h-full bg-white shadow-lg transform transition-transform duration-300 z-20 w-64 ${
+        className={`fixed left-0 top-16 bottom-0 bg-white shadow-lg transform transition-transform duration-300 z-20 w-64 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:translate-x-0`}
+        } lg:translate-x-0 overflow-hidden flex flex-col`}
       >
-        <nav className="mt-4 px-4 space-y-1">
+        <nav className="flex-1 overflow-y-auto py-4 px-4 space-y-1 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.path;
@@ -79,10 +79,10 @@ const Layout = ({ children }) => {
                 key={item.path}
                 to={item.path}
                 onClick={() => setSidebarOpen(false)}
-                className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
+                className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200 ${
                   isActive
-                    ? 'bg-blue-50 text-blue-600'
-                    : 'text-gray-700 hover:bg-gray-50'
+                    ? 'bg-blue-50 text-blue-600 shadow-sm'
+                    : 'text-gray-700 hover:bg-gray-50 hover:translate-x-1'
                 }`}
               >
                 <Icon size={20} />
