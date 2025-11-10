@@ -16,7 +16,7 @@ from database import get_db, engine, Base
 from models import (
     Admin, ConferenceRegistration, NewsletterSubscriber, ContactSubmission,
     MoreLifeSession, TrainingRegistration, EbookPurchase, Announcement,
-    EbookCatalog, SiteConfig
+    EbookCatalog, SiteConfig, TeamMember, Conference2026, Project
 )
 from schemas import (
     AdminCreate, AdminLogin, Token, AdminResponse,
