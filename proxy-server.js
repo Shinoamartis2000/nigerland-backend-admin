@@ -5,23 +5,39 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
+// Proxy /sockjs-node for React hot reload WebSocket
+app.use('/sockjs-node', createProxyMiddleware({
+  target: 'http://localhost:3001',
+  changeOrigin: true,
+  ws: true
+}));
+
 // Proxy /admin to React app (running on 3001)
 app.use('/admin', createProxyMiddleware({
   target: 'http://localhost:3001',
   changeOrigin: true,
   ws: true,
-  logLevel: 'debug',
-  // Don't rewrite path - React app expects /admin prefix
-  onProxyReq: (proxyReq, req, res) => {
-    console.log('Proxying admin request:', req.url);
-  }
+  logLevel: 'silent'
+}));
+
+// Proxy /static for React static assets (CSS, JS)
+app.use('/static', createProxyMiddleware({
+  target: 'http://localhost:3001',
+  changeOrigin: true,
+  logLevel: 'silent'
+}));
+
+// Proxy /manifest.json and other React public files
+app.use(['/manifest.json', '/favicon.ico', '/logo192.png', '/logo512.png'], createProxyMiddleware({
+  target: 'http://localhost:3001',
+  changeOrigin: true
 }));
 
 // Proxy /api to FastAPI backend (running on 8001)
 app.use('/api', createProxyMiddleware({
   target: 'http://localhost:8001',
   changeOrigin: true,
-  logLevel: 'debug'
+  logLevel: 'silent'
 }));
 
 // Serve static PHP website files from root
@@ -30,7 +46,7 @@ app.use(express.static(path.join(__dirname, 'Nigerland-consulate-main')));
 // Handle all other routes - serve index.html for PHP site
 app.use((req, res) => {
   // Don't serve index.html for API or admin routes
-  if (req.path.startsWith('/api') || req.path.startsWith('/admin')) {
+  if (req.path.startsWith('/api') || req.path.startsWith('/admin') || req.path.startsWith('/static')) {
     return res.status(404).send('Not found');
   }
   
