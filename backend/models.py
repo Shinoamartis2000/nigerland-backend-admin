@@ -179,3 +179,42 @@ class SiteConfig(Base):
     config_value = Column(Text)
     description = Column(String(255))
     updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
+
+class TeamMember(Base):
+    __tablename__ = "team_members"
+    
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    name = Column(String(255), nullable=False)
+    position = Column(String(255), nullable=False)
+    bio = Column(Text)
+    photo_url = Column(String(500))
+    display_order = Column(Integer, default=0)
+    is_active = Column(Integer, default=1)
+    created_at = Column(DateTime, server_default=func.now())
+    updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
+
+class Conference2026(Base):
+    __tablename__ = "conferences_2026"
+    
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    title = Column(String(255), nullable=False)
+    date_start = Column(String(50), nullable=False)
+    date_end = Column(String(50), nullable=False)
+    price = Column(DECIMAL(10, 2))
+    description = Column(Text)
+    target_audience = Column(Text)
+    icon = Column(String(100), default="fas fa-users")
+    is_active = Column(Integer, default=1)
+    created_at = Column(DateTime, server_default=func.now())
+    updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
+
+class Project(Base):
+    __tablename__ = "projects"
+    
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    title = Column(String(255), nullable=False)
+    description = Column(Text, nullable=False)
+    icon = Column(String(100), default="fas fa-project-diagram")
+    is_active = Column(Integer, default=1)
+    created_at = Column(DateTime, server_default=func.now())
+    updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
