@@ -521,10 +521,51 @@
         }
 
         let currentRegistration = null;
+        let conferenceAmount = 25000; // Default amount
+        let conferenceTitle = 'Conference Registration';
+        let conferenceId = '';
+        let conferenceDate = '';
+
+        // Parse URL parameters on page load
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('price')) {
+            conferenceAmount = parseInt(urlParams.get('price'));
+            debugLog('Conference amount from URL:', conferenceAmount);
+        }
+        if (urlParams.has('title')) {
+            conferenceTitle = urlParams.get('title');
+            debugLog('Conference title from URL:', conferenceTitle);
+        }
+        if (urlParams.has('conf')) {
+            conferenceId = urlParams.get('conf');
+            debugLog('Conference ID from URL:', conferenceId);
+        }
+        if (urlParams.has('date')) {
+            conferenceDate = urlParams.get('date');
+            debugLog('Conference date from URL:', conferenceDate);
+        }
 
         // Initialize event listeners when page loads
         document.addEventListener('DOMContentLoaded', function() {
             debugLog('Page loaded, initializing event listeners...');
+            
+            // Update amount display if we have a price from URL
+            const amountDisplay = document.querySelector('.amount-display');
+            if (amountDisplay && conferenceAmount) {
+                amountDisplay.textContent = 'Conference Fee: ₦' + conferenceAmount.toLocaleString();
+            }
+            
+            // Update header subtitle if we have a title
+            const subtitle = document.querySelector('.header .subtitle');
+            if (subtitle && conferenceTitle) {
+                subtitle.textContent = conferenceTitle + (conferenceDate ? ' - ' + conferenceDate : '');
+            }
+            
+            // Update bank transfer amount
+            const bankAmountElement = document.getElementById('bankAmount');
+            if (bankAmountElement && conferenceAmount) {
+                bankAmountElement.textContent = '₦' + conferenceAmount.toLocaleString();
+            }
             
             // Payment method selection
             document.getElementById('online-payment').addEventListener('change', function() {
