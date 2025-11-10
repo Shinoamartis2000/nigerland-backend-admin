@@ -244,3 +244,93 @@ class EmailSend(BaseModel):
 # Paystack Verification
 class PaystackVerification(BaseModel):
     reference: str
+
+# Team Member Schemas
+class TeamMemberCreate(BaseModel):
+    name: str
+    position: str
+    bio: Optional[str] = None
+    photo_url: Optional[str] = None
+    display_order: int = 0
+    is_active: int = 1
+
+class TeamMemberUpdate(BaseModel):
+    name: Optional[str] = None
+    position: Optional[str] = None
+    bio: Optional[str] = None
+    photo_url: Optional[str] = None
+    display_order: Optional[int] = None
+    is_active: Optional[int] = None
+
+class TeamMemberResponse(BaseModel):
+    id: int
+    name: str
+    position: str
+    bio: Optional[str]
+    photo_url: Optional[str]
+    display_order: int
+    is_active: int
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+# Conference 2026 Schemas
+class Conference2026Create(BaseModel):
+    title: str
+    date_start: str
+    date_end: str
+    price: Optional[float] = None
+    description: Optional[str] = None
+    target_audience: Optional[str] = None
+    icon: str = "fas fa-users"
+    is_active: int = 1
+
+class Conference2026Update(BaseModel):
+    title: Optional[str] = None
+    date_start: Optional[str] = None
+    date_end: Optional[str] = None
+    price: Optional[float] = None
+    description: Optional[str] = None
+    target_audience: Optional[str] = None
+    icon: Optional[str] = None
+    is_active: Optional[int] = None
+
+class Conference2026Response(BaseModel):
+    id: int
+    title: str
+    date_start: str
+    date_end: str
+    price: Optional[float]
+    description: Optional[str]
+    target_audience: Optional[str]
+    icon: str
+    is_active: int
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+# Project Schemas
+class ProjectCreate(BaseModel):
+    title: str
+    description: str
+    icon: str = "fas fa-project-diagram"
+    is_active: int = 1
+
+class ProjectUpdate(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    icon: Optional[str] = None
+    is_active: Optional[int] = None
+
+class ProjectResponse(BaseModel):
+    id: int
+    title: str
+    description: str
+    icon: str
+    is_active: int
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
