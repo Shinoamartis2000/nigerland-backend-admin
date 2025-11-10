@@ -221,6 +221,8 @@ async def update_conference(
     if not registration:
         raise HTTPException(status_code=404, detail="Registration not found")
     
+    old_status = registration.status
+    
     if update_data.status:
         registration.status = update_data.status
     if update_data.paystack_status:
@@ -228,6 +230,47 @@ async def update_conference(
     
     db.commit()
     db.refresh(registration)
+    
+    # Send confirmation email if status changed to paid
+    if old_status != "paid" and registration.status == "paid":
+        try:
+            message = Mail(
+                from_email=os.getenv("SENDER_EMAIL"),
+                to_emails=registration.email,
+                subject=f"Conference Registration Confirmed - {registration.reference}",
+                html_content=f"""
+                <html>
+                <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+                        <h2 style="color: #3498db;">Conference Registration Confirmed!</h2>
+                        <p>Dear {registration.full_name},</p>
+                        <p>We are pleased to confirm your registration for our conference.</p>
+                        
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
+                            <h3 style="margin-top: 0;">Registration Details:</h3>
+                            <p><strong>Reference:</strong> {registration.reference}</p>
+                            <p><strong>Amount Paid:</strong> ₦{float(registration.amount):,.2f}</p>
+                            <p><strong>Profession:</strong> {registration.profession}</p>
+                            {f'<p><strong>Organization:</strong> {registration.organization}</p>' if registration.organization else ''}
+                        </div>
+                        
+                        <p>Further details about the conference will be sent to you closer to the event date.</p>
+                        <p>If you have any questions, please don't hesitate to contact us.</p>
+                        
+                        <p style="margin-top: 30px;">Best regards,<br>
+                        <strong>Nigerland Team</strong><br>
+                        Developing Men, Ideas & Solutions</p>
+                    </div>
+                </body>
+                </html>
+                """
+            )
+            
+            sg = SendGridAPIClient(os.getenv("SENDGRID_API_KEY"))
+            sg.send(message)
+        except Exception as e:
+            print(f"Failed to send confirmation email: {str(e)}")
+    
     return {"message": "Registration updated successfully", "data": registration}
 
 @api_router.get("/conferences/export/csv")
