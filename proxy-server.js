@@ -10,10 +10,11 @@ app.use('/admin', createProxyMiddleware({
   target: 'http://localhost:3001',
   changeOrigin: true,
   ws: true,
-  pathRewrite: {
-    '^/admin': '', // Remove /admin prefix when forwarding to React
-  },
-  logLevel: 'debug'
+  logLevel: 'debug',
+  // Don't rewrite path - React app expects /admin prefix
+  onProxyReq: (proxyReq, req, res) => {
+    console.log('Proxying admin request:', req.url);
+  }
 }));
 
 // Proxy /api to FastAPI backend (running on 8001)
