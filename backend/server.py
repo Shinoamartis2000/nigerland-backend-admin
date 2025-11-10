@@ -493,11 +493,54 @@ async def update_training_registration(
     if not training:
         raise HTTPException(status_code=404, detail="Training registration not found")
     
+    old_status = training.status
+    
     if update_data.status:
         training.status = update_data.status
     
     db.commit()
     db.refresh(training)
+    
+    # Send confirmation email if status changed to confirmed or completed
+    if old_status != "confirmed" and training.status == "confirmed":
+        try:
+            message = Mail(
+                from_email=os.getenv("SENDER_EMAIL"),
+                to_emails=training.email,
+                subject=f"Training Registration Confirmed - {training.reference}",
+                html_content=f"""
+                <html>
+                <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+                        <h2 style="color: #3498db;">Training Registration Confirmed!</h2>
+                        <p>Dear {training.full_name},</p>
+                        <p>We are pleased to confirm your registration for our training program.</p>
+                        
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
+                            <h3 style="margin-top: 0;">Training Details:</h3>
+                            <p><strong>Training:</strong> {training.training_title}</p>
+                            <p><strong>Reference:</strong> {training.reference}</p>
+                            <p><strong>Profession:</strong> {training.profession}</p>
+                            {f'<p><strong>Organization:</strong> {training.organization}</p>' if training.organization else ''}
+                            <p><strong>Fee:</strong> ₦{float(training.training_price):,.2f}</p>
+                        </div>
+                        
+                        <p>Further details including venue, schedule, and materials will be sent to you soon.</p>
+                        <p>We look forward to seeing you at the training!</p>
+                        
+                        <p style="margin-top: 30px;">Best regards,<br>
+                        <strong>Nigerland Training Team</strong></p>
+                    </div>
+                </body>
+                </html>
+                """
+            )
+            
+            sg = SendGridAPIClient(os.getenv("SENDGRID_API_KEY"))
+            sg.send(message)
+        except Exception as e:
+            print(f"Failed to send training confirmation email: {str(e)}")
+    
     return {"message": "Training registration updated successfully", "data": training}
 
 @api_router.get("/trainings/export/csv")
