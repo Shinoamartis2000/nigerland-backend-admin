@@ -702,11 +702,13 @@
     </div>
 
     <script>
+        // Default conference date (fallback)
+        window.conferenceDate = new Date('December 9, 2025 09:00:00').getTime();
+        
         // Countdown timer
         function updateCountdown() {
-            const conferenceDate = new Date('December 9, 2025 09:00:00').getTime();
             const now = new Date().getTime();
-            const distance = conferenceDate - now;
+            const distance = window.conferenceDate - now;
 
             if (distance < 0) {
                 document.getElementById('countdown-days').textContent = '00';
