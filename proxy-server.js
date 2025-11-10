@@ -27,12 +27,20 @@ app.use('/api', createProxyMiddleware({
 app.use(express.static(path.join(__dirname, 'Nigerland-consulate-main')));
 
 // Handle all other routes - serve index.html for PHP site
-app.get('*', (req, res) => {
+app.use((req, res) => {
   // Don't serve index.html for API or admin routes
   if (req.path.startsWith('/api') || req.path.startsWith('/admin')) {
     return res.status(404).send('Not found');
   }
-  res.sendFile(path.join(__dirname, 'Nigerland-consulate-main', 'index.html'));
+  
+  // Check if file exists, otherwise serve index.html
+  const filePath = path.join(__dirname, 'Nigerland-consulate-main', req.path);
+  res.sendFile(filePath, (err) => {
+    if (err) {
+      // If file doesn't exist, send index.html
+      res.sendFile(path.join(__dirname, 'Nigerland-consulate-main', 'index.html'));
+    }
+  });
 });
 
 app.listen(PORT, '0.0.0.0', () => {
