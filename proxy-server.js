@@ -1,0 +1,43 @@
+const express = require('express');
+const { createProxyMiddleware } = require('http-proxy-middleware');
+const path = require('path');
+
+const app = express();
+const PORT = 3000;
+
+// Proxy /admin to React app (running on 3001)
+app.use('/admin', createProxyMiddleware({
+  target: 'http://localhost:3001',
+  changeOrigin: true,
+  ws: true,
+  pathRewrite: {
+    '^/admin': '', // Remove /admin prefix when forwarding to React
+  },
+  logLevel: 'debug'
+}));
+
+// Proxy /api to FastAPI backend (running on 8001)
+app.use('/api', createProxyMiddleware({
+  target: 'http://localhost:8001',
+  changeOrigin: true,
+  logLevel: 'debug'
+}));
+
+// Serve static PHP website files from root
+app.use(express.static(path.join(__dirname, 'Nigerland-consulate-main')));
+
+// Handle all other routes - serve index.html for PHP site
+app.get('*', (req, res) => {
+  // Don't serve index.html for API or admin routes
+  if (req.path.startsWith('/api') || req.path.startsWith('/admin')) {
+    return res.status(404).send('Not found');
+  }
+  res.sendFile(path.join(__dirname, 'Nigerland-consulate-main', 'index.html'));
+});
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Proxy server running on port ${PORT}`);
+  console.log(`- PHP Website: http://localhost:${PORT}/`);
+  console.log(`- Admin Panel: http://localhost:${PORT}/admin`);
+  console.log(`- API: http://localhost:${PORT}/api`);
+});
