@@ -14,6 +14,9 @@ import Announcements from './pages/Announcements';
 import Payments from './pages/Payments';
 import Admins from './pages/Admins';
 import Config from './pages/Config';
+import TeamManagement from './pages/TeamManagement';
+import Conferences2026 from './pages/Conferences2026';
+import ProjectsManagement from './pages/ProjectsManagement';
 import './App.css';
 
 const ProtectedRoute = ({ children }) => {
