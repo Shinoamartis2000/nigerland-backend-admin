@@ -702,7 +702,10 @@
                 profession: formData.get('profession'),
                 organization: formData.get('organization'),
                 payment_method: paymentMethod,
-                amount: 25000.00
+                amount: conferenceAmount,
+                conference_id: conferenceId,
+                conference_title: conferenceTitle,
+                conference_date: conferenceDate
             };
             
             debugLog('Registration data prepared:', registrationData);
