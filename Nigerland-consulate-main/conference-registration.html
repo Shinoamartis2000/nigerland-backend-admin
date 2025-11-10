@@ -769,3 +769,50 @@
     </script>
 </body>
 </html>
+<script>
+// Get conference details from URL parameters
+const urlParams = new URLSearchParams(window.location.search);
+const confId = urlParams.get('conf');
+const confTitle = urlParams.get('title');
+const confPrice = urlParams.get('price');
+const confDate = urlParams.get('date');
+
+// Update page if conference parameters exist
+if (confId && confTitle) {
+    // Update header
+    const headerH1 = document.querySelector('.header h1');
+    if (headerH1) {
+        headerH1.textContent = confTitle;
+    }
+    
+    // Update date
+    const dateElement = document.querySelector('.header .date');
+    if (dateElement && confDate) {
+        dateElement.innerHTML = '<i class="fas fa-calendar-alt"></i> ' + confDate;
+    }
+    
+    // Update hidden form field if exists
+    const trainingIdField = document.querySelector('input[name="training_id"]');
+    if (trainingIdField) {
+        trainingIdField.value = confId;
+    }
+    
+    // Update training title field
+    const trainingTitleField = document.querySelector('input[name="training_title"]');
+    if (trainingTitleField) {
+        trainingTitleField.value = confTitle;
+    }
+    
+    // Update price field
+    const priceField = document.querySelector('input[name="training_price"]');
+    if (priceField && confPrice) {
+        priceField.value = confPrice;
+    }
+    
+    // Update displayed price if element exists
+    const priceDisplay = document.querySelector('.conference-theme');
+    if (priceDisplay && confPrice) {
+        priceDisplay.textContent = 'Registration Fee: ₦' + parseInt(confPrice).toLocaleString();
+    }
+}
+</script>
