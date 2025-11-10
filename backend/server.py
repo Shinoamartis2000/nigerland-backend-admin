@@ -953,6 +953,219 @@ async def update_admin_status(
     db.commit()
     return {"message": "Admin status updated successfully"}
 
+# ====================== TEAM MEMBERS ======================
+
+@api_router.post("/team", response_model=TeamMemberResponse)
+async def create_team_member(
+    member: TeamMemberCreate,
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Add a new team member"""
+    db_member = TeamMember(**member.dict())
+    db.add(db_member)
+    db.commit()
+    db.refresh(db_member)
+    return db_member
+
+@api_router.get("/team", response_model=List[TeamMemberResponse])
+async def get_team_members(
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get all team members"""
+    members = db.query(TeamMember).order_by(TeamMember.display_order).all()
+    return members
+
+@api_router.get("/team/{id}", response_model=TeamMemberResponse)
+async def get_team_member(
+    id: int,
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get a specific team member"""
+    member = db.query(TeamMember).filter(TeamMember.id == id).first()
+    if not member:
+        raise HTTPException(status_code=404, detail="Team member not found")
+    return member
+
+@api_router.patch("/team/{id}", response_model=TeamMemberResponse)
+async def update_team_member(
+    id: int,
+    update_data: TeamMemberUpdate,
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Update a team member"""
+    member = db.query(TeamMember).filter(TeamMember.id == id).first()
+    if not member:
+        raise HTTPException(status_code=404, detail="Team member not found")
+    
+    update_dict = update_data.dict(exclude_unset=True)
+    for key, value in update_dict.items():
+        setattr(member, key, value)
+    
+    db.commit()
+    db.refresh(member)
+    return member
+
+@api_router.delete("/team/{id}")
+async def delete_team_member(
+    id: int,
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Delete a team member"""
+    member = db.query(TeamMember).filter(TeamMember.id == id).first()
+    if not member:
+        raise HTTPException(status_code=404, detail="Team member not found")
+    
+    db.delete(member)
+    db.commit()
+    return {"message": "Team member deleted successfully"}
+
+# ====================== 2026 CONFERENCES ======================
+
+@api_router.post("/conferences-2026", response_model=Conference2026Response)
+async def create_conference_2026(
+    conference: Conference2026Create,
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Add a new 2026 conference"""
+    db_conference = Conference2026(**conference.dict())
+    db.add(db_conference)
+    db.commit()
+    db.refresh(db_conference)
+    return db_conference
+
+@api_router.get("/conferences-2026", response_model=List[Conference2026Response])
+async def get_conferences_2026(
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get all 2026 conferences"""
+    conferences = db.query(Conference2026).order_by(Conference2026.created_at).all()
+    return conferences
+
+@api_router.get("/conferences-2026/{id}", response_model=Conference2026Response)
+async def get_conference_2026(
+    id: int,
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get a specific 2026 conference"""
+    conference = db.query(Conference2026).filter(Conference2026.id == id).first()
+    if not conference:
+        raise HTTPException(status_code=404, detail="Conference not found")
+    return conference
+
+@api_router.patch("/conferences-2026/{id}", response_model=Conference2026Response)
+async def update_conference_2026(
+    id: int,
+    update_data: Conference2026Update,
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Update a 2026 conference"""
+    conference = db.query(Conference2026).filter(Conference2026.id == id).first()
+    if not conference:
+        raise HTTPException(status_code=404, detail="Conference not found")
+    
+    update_dict = update_data.dict(exclude_unset=True)
+    for key, value in update_dict.items():
+        setattr(conference, key, value)
+    
+    db.commit()
+    db.refresh(conference)
+    return conference
+
+@api_router.delete("/conferences-2026/{id}")
+async def delete_conference_2026(
+    id: int,
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Delete a 2026 conference"""
+    conference = db.query(Conference2026).filter(Conference2026.id == id).first()
+    if not conference:
+        raise HTTPException(status_code=404, detail="Conference not found")
+    
+    db.delete(conference)
+    db.commit()
+    return {"message": "Conference deleted successfully"}
+
+# ====================== PROJECTS ======================
+
+@api_router.post("/projects", response_model=ProjectResponse)
+async def create_project(
+    project: ProjectCreate,
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Add a new project"""
+    db_project = Project(**project.dict())
+    db.add(db_project)
+    db.commit()
+    db.refresh(db_project)
+    return db_project
+
+@api_router.get("/projects", response_model=List[ProjectResponse])
+async def get_projects(
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get all projects"""
+    projects = db.query(Project).order_by(Project.created_at).all()
+    return projects
+
+@api_router.get("/projects/{id}", response_model=ProjectResponse)
+async def get_project(
+    id: int,
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get a specific project"""
+    project = db.query(Project).filter(Project.id == id).first()
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    return project
+
+@api_router.patch("/projects/{id}", response_model=ProjectResponse)
+async def update_project(
+    id: int,
+    update_data: ProjectUpdate,
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Update a project"""
+    project = db.query(Project).filter(Project.id == id).first()
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    
+    update_dict = update_data.dict(exclude_unset=True)
+    for key, value in update_dict.items():
+        setattr(project, key, value)
+    
+    db.commit()
+    db.refresh(project)
+    return project
+
+@api_router.delete("/projects/{id}")
+async def delete_project(
+    id: int,
+    current_user: Admin = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Delete a project"""
+    project = db.query(Project).filter(Project.id == id).first()
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    
+    db.delete(project)
+    db.commit()
+    return {"message": "Project deleted successfully"}
+
 # Include router
 app.include_router(api_router)
 
