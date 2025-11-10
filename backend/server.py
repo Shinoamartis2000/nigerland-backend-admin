@@ -527,11 +527,63 @@ async def update_ebook_purchase(
     if not purchase:
         raise HTTPException(status_code=404, detail="Ebook purchase not found")
     
+    old_status = purchase.status
+    
     if update_data.status:
         purchase.status = update_data.status
     
     db.commit()
     db.refresh(purchase)
+    
+    # Send ebook with confirmation email if status changed to paid
+    if old_status != "paid" and purchase.status == "paid":
+        try:
+            # Get ebook details from catalog
+            ebook = db.query(EbookCatalog).filter(EbookCatalog.ebook_id == purchase.ebook_id).first()
+            
+            ebook_download_link = f"https://nigerlandconsult.com/ebooks/download/{purchase.reference}"
+            
+            message = Mail(
+                from_email=os.getenv("SENDER_EMAIL"),
+                to_emails=purchase.email,
+                subject=f"Your Ebook is Ready - {purchase.ebook_title}",
+                html_content=f"""
+                <html>
+                <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+                        <h2 style="color: #3498db;">Thank You for Your Purchase!</h2>
+                        <p>Dear {purchase.full_name},</p>
+                        <p>Your payment has been confirmed and your ebook is now ready for download.</p>
+                        
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
+                            <h3 style="margin-top: 0;">Purchase Details:</h3>
+                            <p><strong>Ebook:</strong> {purchase.ebook_title}</p>
+                            <p><strong>Reference:</strong> {purchase.reference}</p>
+                            <p><strong>Amount Paid:</strong> ₦{float(purchase.amount):,.2f}</p>
+                        </div>
+                        
+                        <div style="text-align: center; margin: 30px 0;">
+                            <p><strong>Download Instructions:</strong></p>
+                            <p>Please contact us at {os.getenv("SENDER_EMAIL")} with your reference number to receive your ebook.</p>
+                            <p style="font-size: 0.9em; color: #666;">We will send your ebook within 24 hours of confirmation.</p>
+                        </div>
+                        
+                        <p>Thank you for supporting Nigerland!</p>
+                        
+                        <p style="margin-top: 30px;">Best regards,<br>
+                        <strong>Nigerland Team</strong><br>
+                        Developing Men, Ideas & Solutions</p>
+                    </div>
+                </body>
+                </html>
+                """
+            )
+            
+            sg = SendGridAPIClient(os.getenv("SENDGRID_API_KEY"))
+            sg.send(message)
+        except Exception as e:
+            print(f"Failed to send ebook confirmation email: {str(e)}")
+    
     return {"message": "Ebook purchase updated successfully", "data": purchase}
 
 @api_router.get("/ebooks/purchases/export/csv")
