@@ -180,14 +180,13 @@ header.scrolled {
 .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     text-decoration: none;
     color: var(--white);
 }
 
 .logo-icon {
-    font-size: 2.2rem;
-    color: var(--secondary);
+    display: none;
 }
 
 .logo-text {
@@ -196,21 +195,28 @@ header.scrolled {
 }
 
 .logo-main {
-    font-size: 1.8rem;
+    display: flex;
+    gap: 4px;
+    font-size: 1.6rem;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     line-height: 1;
 }
 
 .logo-main span {
-    color: var(--secondary);
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 8px 12px;
+    border-radius: 4px;
+    display: inline-block;
 }
 
 .logo-subtitle {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     opacity: 0.9;
-    margin-top: 2px;
+    margin-top: 4px;
     font-weight: 500;
+    padding-left: 4px;
 }
 
 /* Enhanced Navigation */
