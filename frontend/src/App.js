@@ -54,6 +54,9 @@ function App() {
           <Route path="/payments" element={<ProtectedRoute><Payments /></ProtectedRoute>} />
           <Route path="/admins" element={<ProtectedRoute><Admins /></ProtectedRoute>} />
           <Route path="/config" element={<ProtectedRoute><Config /></ProtectedRoute>} />
+          <Route path="/team" element={<ProtectedRoute><TeamManagement /></ProtectedRoute>} />
+          <Route path="/conferences-2026" element={<ProtectedRoute><Conferences2026 /></ProtectedRoute>} />
+          <Route path="/projects" element={<ProtectedRoute><ProjectsManagement /></ProtectedRoute>} />
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </BrowserRouter>
