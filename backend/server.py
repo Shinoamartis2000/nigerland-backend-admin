@@ -359,6 +359,8 @@ async def update_morelife_session(
     if not session:
         raise HTTPException(status_code=404, detail="Session not found")
     
+    old_payment_status = session.payment_status
+    
     if update_data.status:
         session.status = update_data.status
     if update_data.payment_status:
@@ -366,6 +368,46 @@ async def update_morelife_session(
     
     db.commit()
     db.refresh(session)
+    
+    # Send confirmation email if payment status changed to paid
+    if old_payment_status != "paid" and session.payment_status == "paid":
+        try:
+            message = Mail(
+                from_email=os.getenv("SENDER_EMAIL"),
+                to_emails=session.email,
+                subject=f"MoreLife Session Confirmed - {session.reference}",
+                html_content=f"""
+                <html>
+                <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+                        <h2 style="color: #3498db;">MoreLife Session Confirmed!</h2>
+                        <p>Dear {session.full_name},</p>
+                        <p>We are pleased to confirm your MoreLife coaching session booking.</p>
+                        
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
+                            <h3 style="margin-top: 0;">Session Details:</h3>
+                            <p><strong>Reference:</strong> {session.reference}</p>
+                            <p><strong>Session Type:</strong> {session.session_type}</p>
+                            <p><strong>Starting Month:</strong> {session.start_month}</p>
+                            <p><strong>Amount Paid:</strong> ₦{float(session.session_price):,.2f}</p>
+                        </div>
+                        
+                        <p>Our team will contact you within 48 hours to schedule your first session.</p>
+                        <p>We look forward to supporting you on your personal development journey.</p>
+                        
+                        <p style="margin-top: 30px;">Best regards,<br>
+                        <strong>Nigerland MoreLife Team</strong></p>
+                    </div>
+                </body>
+                </html>
+                """
+            )
+            
+            sg = SendGridAPIClient(os.getenv("SENDGRID_API_KEY"))
+            sg.send(message)
+        except Exception as e:
+            print(f"Failed to send MoreLife confirmation email: {str(e)}")
+    
     return {"message": "Session updated successfully", "data": session}
 
 @api_router.get("/morelife/export/csv")
