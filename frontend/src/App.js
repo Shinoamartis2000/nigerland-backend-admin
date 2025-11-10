@@ -6,63 +6,15 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Conferences from './pages/Conferences';
 import Trainings from './pages/Trainings';
+import MoreLife from './pages/MoreLife';
+import Ebooks from './pages/Ebooks';
+import Contacts from './pages/Contacts';
+import Subscribers from './pages/Subscribers';
+import Announcements from './pages/Announcements';
+import Payments from './pages/Payments';
+import Admins from './pages/Admins';
+import Config from './pages/Config';
 import './App.css';
-
-const MoreLife = () => (
-  <div className="bg-white rounded-lg shadow-sm p-6">
-    <h1 className="text-3xl font-bold mb-4">MoreLife Sessions</h1>
-    <p className="text-gray-600">Manage MoreLife session registrations here.</p>
-  </div>
-);
-
-const Ebooks = () => (
-  <div className="bg-white rounded-lg shadow-sm p-6">
-    <h1 className="text-3xl font-bold mb-4">Ebook Management</h1>
-    <p className="text-gray-600">Manage ebook catalog and purchases.</p>
-  </div>
-);
-
-const Contacts = () => (
-  <div className="bg-white rounded-lg shadow-sm p-6">
-    <h1 className="text-3xl font-bold mb-4">Contact Messages</h1>
-    <p className="text-gray-600">View and respond to contact form submissions.</p>
-  </div>
-);
-
-const Subscribers = () => (
-  <div className="bg-white rounded-lg shadow-sm p-6">
-    <h1 className="text-3xl font-bold mb-4">Newsletter Subscribers</h1>
-    <p className="text-gray-600">Manage newsletter subscriber list.</p>
-  </div>
-);
-
-const Announcements = () => (
-  <div className="bg-white rounded-lg shadow-sm p-6">
-    <h1 className="text-3xl font-bold mb-4">Announcements</h1>
-    <p className="text-gray-600">Create and manage website announcements.</p>
-  </div>
-);
-
-const Payments = () => (
-  <div className="bg-white rounded-lg shadow-sm p-6">
-    <h1 className="text-3xl font-bold mb-4">Payment Verification</h1>
-    <p className="text-gray-600">Verify Paystack payments and manage transactions.</p>
-  </div>
-);
-
-const Admins = () => (
-  <div className="bg-white rounded-lg shadow-sm p-6">
-    <h1 className="text-3xl font-bold mb-4">Admin Management</h1>
-    <p className="text-gray-600">Manage admin users and permissions.</p>
-  </div>
-);
-
-const Config = () => (
-  <div className="bg-white rounded-lg shadow-sm p-6">
-    <h1 className="text-3xl font-bold mb-4">Site Configuration</h1>
-    <p className="text-gray-600">Update site settings and configuration.</p>
-  </div>
-);
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
