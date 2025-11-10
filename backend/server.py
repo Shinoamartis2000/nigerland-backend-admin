@@ -29,7 +29,10 @@ from schemas import (
     AnnouncementCreate, AnnouncementUpdate, AnnouncementResponse,
     EbookCatalogCreate, EbookCatalogUpdate, EbookCatalogResponse,
     SiteConfigCreate, SiteConfigUpdate, SiteConfigResponse,
-    DashboardStats, EmailSend, PaystackVerification
+    DashboardStats, EmailSend, PaystackVerification,
+    TeamMemberCreate, TeamMemberUpdate, TeamMemberResponse,
+    Conference2026Create, Conference2026Update, Conference2026Response,
+    ProjectCreate, ProjectUpdate, ProjectResponse
 )
 from auth import get_password_hash, verify_password, create_access_token, get_current_user
 
